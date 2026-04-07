@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xerox Shop | Premium Multi-Services</title>
+    <!-- Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- SVG Corporate Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* === DUAL-TONE CORPORATE PREMIUM THEME === */
+        :root {
+            /* Clean White/Gray Palette for Main Body */
+            --bg-body: #f8fafc;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+
+            /* Professional Blue Tones */
+            --primary: #2563eb;
+            /* Royal Blue */
+            --primary-dark: #1e40af;
+            --primary-light: #eff6ff;
+
+            /* Text Hierarchy */
+            --text-heading: #0f172a;
+            /* Deep slate */
+            --text-body: #475569;
+            /* Medium slate */
+            --text-muted: #94a3b8;
+
+            --border-light: #e2e8f0;
+            --border-hover: #bfdbfe;
+
+            /* Strict Professional Shadows */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+
+            --transition: all 0.3s ease-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* === STUNNING CORPORATE GRADIENT HERO === */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 6%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Ambient subtle shapes overlay inside the Hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.06), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.04), transparent 30%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            color: #e2e8f0;
+            max-width: 650px;
+            margin: 0 auto 3.5rem auto;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 6%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.3s;
+        }
+
+        nav.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--text-heading);
+        }
+
+        nav.scrolled .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            color: #ffffff;
+            background: none;
+            border: none;
+        }
+
+        nav.scrolled .menu-btn {
+            color: var(--text-heading);
+        }
+
+        /* === BUTTONS === */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1.2rem 3rem;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 8px;
+            /* Clean corporate radius */
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            background: #f8fafc;
+        }
+
+        /* === MAIN CONTENT BODY === */
+        section {
+            padding: 7rem 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header p {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -0.03em;
+        }
+
+        /* === SERVICES GRID (EXACT NAMES) === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 5;
+            margin-top: -8rem;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .icon-box {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+            transform: scale(1.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        /* === ABOUT SECTION === */
+        #about {
+            padding-top: 10rem;
+        }
+
+        .about-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 5rem 4rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .about-wrapper p {
+            font-size: 1.2rem;
+            color: var(--text-body);
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .about-wrapper p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* === CONTACT SECTION === */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 4rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            color: var(--text-heading);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .email-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--primary-light);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .email-banner i {
+            color: var(--primary);
+        }
+
+        .email-banner a {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            background: var(--bg-body);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1.2rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-heading);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Beautiful File Upload Field Styling */
+        .input-group input[type="file"] {
+            padding: 0.8rem 1.2rem;
+            border: 2px dashed var(--border-light);
+            color: var(--text-body);
+            cursor: pointer;
+        }
+
+        .input-group input[type="file"]:hover {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .input-group input[type="file"]::file-selector-button {
+            margin-right: 1.5rem;
+            padding: 0.6rem 1.5rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .input-group input[type="file"]::file-selector-button:hover {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            justify-content: center;
+            width: 100%;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 3rem 6%;
+            background: var(--surface);
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 2rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 950px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: #ffffff;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 3rem;
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            nav .nav-links a {
+                color: var(--text-heading);
+                font-size: 1.5rem;
+                font-weight: 600;
+            }
+
+            .services-grid {
+                margin-top: 0;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 10rem 6% 5rem 6%;
+            }
+
+            #about {
+                padding-top: 4rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 3rem 2rem;
+                text-align: center;
+            }
+
+            .contact-info h3 {
+                font-size: 1.8rem;
+            }
+
+            .email-banner {
+                justify-content: center;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 5rem 5%;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                padding: 8rem 5% 4rem 5%;
+            }
+
+            .about-wrapper {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+
+            /* Contact Form Specific Mobile Fixes */
+            .contact-container {
+                gap: 2.5rem;
+                padding: 2rem 1rem;
+                border-radius: 12px;
+            }
+
+            .contact-info h3 {
+                font-size: 1.5rem;
+            }
+
+            .email-banner {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .email-banner a {
+                font-size: 1.1rem;
+                word-break: break-word;
+            }
+
+            .input-group input,
+            .input-group textarea {
+                padding: 1rem;
+            }
+
+            .btn-submit {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <i data-lucide="layers"></i>
+            <span>Xerox Shop</span>
+        </a>
+        <button class="menu-btn" id="menu-btn"><i data-lucide="menu"></i></button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge">Professional Multi-Services</div>
+            <h1 class="hero-title">Your One-Stop Xerox & Logistics Hub</h1>
+            <p class="hero-subtitle">Fast, secure, and professional document management, financial transfers, and
+                everyday essentials delivered with absolute reliability.</p>
+            <a href="#services" class="btn-primary">
+                Explore Services
+                <i data-lucide="arrow-right" size="18"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="printer" size="24"></i></div>
+                <h3>Xerox</h3>
+                <p>Enterprise-grade copying for any scale requirement with perfect clarity.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="file-text" size="24"></i></div>
+                <h3>Printout</h3>
+                <p>Crisp, rapid and uncompromised standard document prints.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="palette" size="24"></i></div>
+                <h3>Colour Printout</h3>
+                <p>Vibrant, true-tone laser color reproduction for your presentations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="maximize-2" size="24"></i></div>
+                <h3>A3 Printout</h3>
+                <p>Large format dimensional plotting designed specifically for big requirements.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="shield" size="24"></i></div>
+                <h3>Lamination</h3>
+                <p>Secure thermal protective encapsulation to safeguard critical documents.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="book-open" size="24"></i></div>
+                <h3>Spiral Binding</h3>
+                <p>Elegant, durable spiral and coil structural binding for manuals and reports.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="send" size="24"></i></div>
+                <h3>Money Transfer</h3>
+                <p>End-to-end encrypted networks for swift domestic monetary transit.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="lightbulb" size="24"></i></div>
+                <h3>EB Bill</h3>
+                <p>Instant Electricity Board bill payments and processing directly from our hub.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="zap" size="24"></i></div>
+                <h3>Recharge</h3>
+                <p>Instant digital connectivity revitalization for telecom and DTH.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="pen-tool" size="24"></i></div>
+                <h3>Stationary</h3>
+                <p>A rigorously selected inventory of structural and premium office supplies.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="shopping-bag" size="24"></i></div>
+                <h3>Grocery</h3>
+                <p>An integrated localized ecosystem for immediate everyday necessities.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-box"><i data-lucide="cup-soda" size="24"></i></div>
+                <h3>Cool Drinks</h3>
+                <p>Temperature-controlled hydration options strategically placed to refresh you.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <p>Company Overview</p>
+            <h2 class="section-title">The Standard of Reliability</h2>
+        </div>
+        <div class="about-wrapper">
+            <p>Welcome to <span class="highlight-text">Xerox Shop</span>. We have engineered our space to be the
+                definitive intersection of professional documentation and essential community logistics.</p>
+            <p>Whether you require high-fidelity prints, secure financial transfers, or immediate access to logistics,
+                we guarantee an experience that is fast, highly reliable, and exceptionally customer-friendly.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <p>Support & Inquiries</p>
+            <h2 class="section-title">Get in Touch with Us</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Ready to execute your order?</h3>
+                <p>Our operational staff is standing by to assist you in orchestrating copy orders securely. Engage our
+                    dedicated support network via the form or reach out directly.</p>
+
+                <div class="email-banner">
+                    <i data-lucide="mail"></i>
+                    <div>
+                        <span
+                            style="font-size:0.75rem; text-transform:uppercase; font-weight:600; color:var(--text-muted); display:block;">Secure
+                            Inbox Link</span>
+                        <a href="mailto:xerox9944@gmail.com">xerox9944@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pure AJAX Form handling file uploads via secure cloud link to prevent any tab changes or page redirects -->
+            <form id="contact-form" class="contact-form">
+                <div class="input-group">
+                    <input type="text" id="contact-name" name="Name" placeholder="Your Name" required />
+                </div>
+                <div class="input-group">
+                    <input type="email" id="contact-email" name="Email" placeholder="Your Email" required />
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="contact-mobile" name="Mobile" placeholder="Your Mobile Number" required />
+                </div>
+                <div class="input-group">
+                    <input type="file" id="contact-file" name="attachment" accept="image/*,.pdf,.doc,.docx,.zip" />
+                </div>
+                <div class="input-group">
+                    <textarea id="contact-message" name="Message" placeholder="How can we help you today?"
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-submit">
+                    Send Message
+                    <i data-lucide="send" size="18"></i>
+                </button>
+                <div id="form-message"
+                    style="display: none; margin-top: 1rem; font-size: 0.95rem; font-weight: 600; text-align: center; color: var(--primary);">
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="year"></span> Xerox Shop Multi-Services | All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mount SVG Icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Pure AJAX File Transmission via GoFile Proxy (Optimistic UI - Instant User Gratification)
+            const contactForm = document.getElementById('contact-form');
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const mobile = document.getElementById('contact-mobile').value;
+                const message = document.getElementById('contact-message').value;
+                const msgBox = document.getElementById('form-message');
+
+                // We MUST safely store the attached file in memory immediately because we are about to instantly reset the form UI!
+                const fileInput = document.getElementById('contact-file');
+                let attachedFile = null;
+                if (fileInput && fileInput.files.length > 0) {
+                    attachedFile = fileInput.files[0];
+                }
+
+                // ==========================================
+                // 1. OPTIMISTIC UI (0.0ms Delay - Blazing Fast)
+                // ==========================================
+
+                // Show the requested Success Message instantly
+                msgBox.innerHTML = `Thanks ${name}, we have received your msg we will contact you soon`;
+                msgBox.style.color = 'var(--primary)';
+                msgBox.style.display = 'block';
+
+                // Reset the form so the shop customer can continue their day immediately
+                contactForm.reset();
+
+                // Hide message softly after 8 seconds
+                setTimeout(() => {
+                    msgBox.style.display = 'none';
+                }, 8000);
+
+                // ==========================================
+                // 2. DECOUPLED BACKGROUND PROCESS (Invisible)
+                // ==========================================
+
+                // We fire this async engine independently so the user never has to wait for slow connections
+                (async () => {
+                    try {
+                        let fileDataLink = "No Document Attached";
+
+                        // Silently upload heavy files to GoFile Enterprise Nodes
+                        if (attachedFile) {
+                            const serverRes = await fetch("https://api.gofile.io/servers", { method: 'GET' });
+                            const serverData = await serverRes.json();
+
+                            if (serverData.status === 'ok') {
+                                const bestServer = serverData.data.servers[0].name;
+
+                                const fileData = new FormData();
+                                fileData.append("file", attachedFile);
+
+                                const uploadReq = await fetch(`https://${bestServer}.gofile.io/contents/uploadfile`, {
+                                    method: "POST",
+                                    body: fileData
+                                });
+
+                                const uploadRes = await uploadReq.json();
+                                if (uploadRes.status === "ok") {
+                                    fileDataLink = uploadRes.data.downloadPage + " (Secure File Link)";
+                                }
+                            }
+                        }
+
+                        // Safely transmit the JSON package to your Inbox
+                        await fetch("https://formsubmit.co/ajax/xerox9944@gmail.com", {
+                            method: "POST",
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                Name: name,
+                                Email: email,
+                                Mobile: mobile,
+                                Message: message,
+                                Customer_Document_Link: fileDataLink,
+                                _subject: `New Xerox Request from ${name}`
+                            })
+                        });
+
+                    } catch (error) {
+                        // All background errors are handled silently so the fast UI experience isn't ruined internally.
+                        console.error("Silent Background Upload Error:", error);
+                    }
+                })(); // Execute immediately without blocking
+
+            });
+
+            // Dynamic Navbar Controller
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile Navigation
+            const menuBtn = document.getElementById('menu-btn');
+            const navLinks = document.getElementById('nav-links');
+            const links = navLinks.querySelectorAll('a');
+
+            menuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
